@@ -14,11 +14,16 @@
   <meta property="og:title" content="Eduardo Braun — Direct Response Video Editor" />
   <meta property="og:description" content="Portfolio of Eduardo Braun, a video editor focused on ads, VSLs, AI UGC, drama ads and marketing creatives." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/profile/og-image.jpg" />
+  <meta property="og:url" content="https://portfolio-eduardo-two.vercel.app/" />
+  <meta property="og:image" content="https://portfolio-eduardo-two.vercel.app/assets/profile/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Eduardo Braun — Direct Response Video Editor" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=014a8d36" />
 </head>
 <body>
 
@@ -28,13 +33,14 @@
       <a href="#" class="site-logo" id="site-logo" aria-label="Eduardo Braun — Home">Eduardo Braun</a>
       <nav aria-label="Main navigation">
         <ul class="nav-links" id="nav-links">
+          <li><a href="#proof">Results</a></li>
           <li><a href="#work">Work</a></li>
-          <li><a href="#proof">Proof</a></li>
           <li><a href="#clients">Clients</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <a class="header-cta" id="header-cta" href="#contact" target="_blank" rel="noopener noreferrer">Send me your brief</a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
@@ -42,50 +48,49 @@
   </header>
 
 
-  <!-- ══════════ HERO (original first fold) ══════════ -->
+  <!-- ══════════ HERO (intro + lead video) ══════════ -->
   <section id="hero" aria-label="Introduction">
-    <div class="hero-avatar" id="hero-avatar" aria-hidden="true"></div>
-    <h1 class="hero-name" id="hero-name">Eduardo</h1>
-    <p class="hero-headline" id="hero-headline">
-      Direct Response Video Editor for Ads, VSLs &amp; Marketing Creatives
-    </p>
-    <div class="hero-cue" aria-hidden="true">
-      <div class="hero-cue-arrow"></div>
-      <span>Selected work below</span>
+    <div class="container hero-grid">
+      <div class="hero-intro">
+        <div class="hero-avatar" id="hero-avatar" aria-hidden="true"></div>
+        <h1 class="hero-name" id="hero-name">Eduardo</h1>
+        <p class="hero-headline" id="hero-headline">
+          Direct Response Video Editor for Ads, VSLs &amp; Marketing Creatives
+        </p>
+        <div class="hero-actions">
+          <a class="hero-cta" id="hero-cta" href="#contact" target="_blank" rel="noopener noreferrer">Send me your brief</a>
+          <a class="text-link" href="#work">See more work</a>
+        </div>
+      </div>
+      <div class="hero-video" id="hero-video"></div>
     </div>
   </section>
 
-  <div class="section-divider"></div>
+
+  <!-- ══════════ AD RESULTS ══════════ -->
+  <section id="proof" class="section" aria-labelledby="proof-heading">
+    <div class="container">
+      <h2 class="section-heading" id="proof-heading">Ad results</h2>
+      <div id="results-list"></div>
+    </div>
+  </section>
 
 
-  <!-- ══════════ SELECTED WORK (2 columns) ══════════ -->
+  <!-- ══════════ SELECTED WORK ══════════ -->
   <section id="work" class="section" aria-labelledby="work-heading">
     <div class="container">
-      <p class="section-title" id="work-heading">Selected Work</p>
-      <div id="work-groups-container" class="work-groups" aria-label="Portfolio work organized by type"></div>
+      <h2 class="section-heading" id="work-heading">More work</h2>
+      <div id="work-grid" class="work-grid"></div>
+      <p class="work-more" id="work-more"></p>
     </div>
   </section>
 
 
-  <!-- ══════════ PROOF + CLIENTS (2 columns) ══════════ -->
-  <section id="extras" class="section section--tight" aria-label="Proof and clients">
-    <div class="container extras-grid">
-
-      <div class="panel" id="proof" aria-labelledby="proof-heading">
-        <div class="panel-header">
-          <span class="panel-label" id="proof-heading">Spent Proof</span>
-          <span class="panel-note">Real client data · click to enlarge</span>
-        </div>
-        <div id="proof-cards" class="proof-cards-grid"></div>
-      </div>
-
-      <div class="panel" id="clients" aria-labelledby="clients-heading">
-        <div class="panel-header">
-          <span class="panel-label" id="clients-heading">Clients &amp; Projects</span>
-        </div>
-        <div id="clients-track" class="clients-grid"></div>
-      </div>
-
+  <!-- ══════════ CLIENTS ══════════ -->
+  <section id="clients" class="section" aria-labelledby="clients-heading">
+    <div class="container">
+      <h2 class="section-heading" id="clients-heading">Clients &amp; projects</h2>
+      <div id="clients-track" class="clients-grid"></div>
     </div>
   </section>
 
@@ -115,7 +120,7 @@
           </div>
           <div class="contact-card-info">
             <span class="contact-card-label">Email</span>
-            <span class="contact-card-value" id="contact-email-text"></span>
+            <a class="contact-card-value contact-card-email" id="contact-email-text" href="#"></a>
           </div>
           <button class="contact-card-copy" id="contact-email-copy" aria-label="Copy Email">Copy</button>
         </div>
@@ -176,17 +181,17 @@
   </div>
 
   <!-- ══════════ PROOF MODAL ══════════ -->
-  <div id="proof-modal-overlay" role="dialog" aria-modal="true" aria-label="Spent Proof" tabindex="-1">
+  <div id="proof-modal-overlay" role="dialog" aria-modal="true" aria-label="Ad results screenshot" tabindex="-1">
     <div class="proof-modal-content">
       <button class="proof-modal-close" id="proof-modal-close" aria-label="Close proof">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
       </button>
-      <img id="proof-modal-img" src="" alt="Spent Proof" class="proof-modal-img" />
+      <img id="proof-modal-img" src="" alt="Ad results screenshot" class="proof-modal-img" />
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=014a8d36"></script>
 </body>
 </html>

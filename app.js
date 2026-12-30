@@ -1,36 +1,31 @@
 /**
  * ============================================================
  *  Eduardo Braun — Portfolio
- *  app.js — Central data + all site logic  (v2 — compact, 2 columns)
+ *  app.js — Central data + all site logic
  * ============================================================
  *
  *  All editable content lives in SITE_DATA below.
  *
- *  LAYOUT
- *  ──────
- *  • Each category (projectGroups) is a panel; panels sit 2 per row.
- *  • Each category shows up to 2 videos side by side (MAX_PER_GROUP).
- *    Extra projects in a group are ignored, so you can keep spares here.
+ *  HOW TO CHANGE A VIDEO
+ *  ─────────────────────
+ *  The site shows everything in `videos`, in order. The FIRST one is the
+ *  big video at the top; the others sit side by side under the results.
  *
- *  PROJECT FIELDS
- *  ──────────────
- *  title         — card title
- *  client        — small line under the title
- *  tag           — label shown in the video modal
- *  formatLabel   — badge on the thumbnail ("9:16", "3:4", "16:9")
- *  format        — "vertical" (9:16) | "portrait" (3:4) | "landscape" (16:9) | "square"
- *                  Tip: keep both videos of a category in the same format.
- *  thumbnail     — "assets/work/thumbnails/x.png" (leave "" for a dark placeholder)
- *  previewType   — "youtube" | "vturb" | "localVideo" | "image" | "external" | "request"
- *  youtubeId     — the ID after ?v= or after /shorts/
- *  vturbEmbedCode, localVideoSrc, imageSrc, externalUrl — per previewType
+ *  Short ad (file on the site):
+ *    previewType: "localVideo", localVideoSrc: "assets/work/videos/x.mp4"
+ *  Long VSL (YouTube, unlisted):
+ *    previewType: "youtube", youtubeId: the ID after ?v= or /shorts/
  *
- *  A project with no video configured (e.g. youtubeId: "") shows as
- *  "Coming soon" and is not clickable — just paste the ID to turn it on.
+ *  Other fields
+ *  title       — card title
+ *  client      — line under the title (niche, what you did)
+ *  proof / proofNote — big number and reason under the top video (optional)
+ *  tag         — label shown in the video player
+ *  format      — "vertical" (9:16) | "portrait" (3:4) | "landscape" (16:9)
+ *  thumbnail   — cover image
+ *  thumbZoom   — zooms the cover (1.34 removes YouTube's side bars)
  * ============================================================
  */
-
-const MAX_PER_GROUP = 2;
 
 const SITE_DATA = {
 
@@ -39,119 +34,70 @@ const SITE_DATA = {
     fullName: "Eduardo Braun",
     firstName: "Eduardo",
     headline: "Direct Response Video Editor for Ads, VSLs & Marketing Creatives",
-    avatar: "assets/profile/eduardo.png",
+    avatar: "assets/profile/eduardo.webp",
   },
 
-  // ─── PROJECT GROUPS (2 videos each) ─────────────────────────
-  projectGroups: [
-
-    {
-      id: "vsls",
-      label: "VSLs",
-      note: "Sales videos",
-      more: {
-        title: "Full-length VSL samples",
-        text: "Complete 50-min VSLs, start to finish",
-        url: "https://drive.google.com/drive/u/0/folders/1zi2sdNGSMrVp-bRXNB59ATZntX6hjyXv",
-      },
-      projects: [
-        {
-          title: "Lead VSL — Veteran Testimonial",
-          client: "AI Avatar / Testimonials",
-          tag: "Lead VSL",
-          formatLabel: "9:16",
-          format: "vertical",
-          thumbnail: "https://i.ytimg.com/vi/RucrTf8JC9U/hq720.jpg",
-          thumbZoom: 1.34,
-          previewType: "youtube",
-          youtubeId: "RucrTf8JC9U",
-        },
-        {
-          title: "Lead VSL — AI Avatar",
-          client: "AI Avatar / Testimonials",
-          tag: "Lead VSL",
-          formatLabel: "3:4",
-          format: "portrait",
-          thumbnail: "assets/work/thumbnails/8.png",               // frame from the video
-          previewType: "youtube",
-          youtubeId: "9TOk0CJXojA",
-        },
-        // Spares (not shown while MAX_PER_GROUP = 2):
-        // Bariatric Seed Trick VSL — taken down by YouTube (MTJ_jPpoYxE / md13ny-MOHo), thumbnail kept:
-        { title: "Bariatric Seed Trick VSL", client: "Weight loss / DTC", tag: "VSL", formatLabel: "9:16", format: "vertical", thumbnail: "assets/work/thumbnails/vsl-1102-hook.jpg", previewType: "youtube", youtubeId: "" },
-        { title: "AI Avatar VSL", client: "AI Avatar / Testimonials", tag: "VSL", formatLabel: "3:4", format: "portrait", thumbnail: "assets/work/thumbnails/1.png", previewType: "youtube", youtubeId: "PQQtCBS6FEM" },
-        { title: "Jejum 2.0", client: "MeuFluxo / Lucas Mallmann", tag: "VSL", formatLabel: "3:4", format: "portrait", thumbnail: "assets/work/thumbnails/5.png", previewType: "youtube", youtubeId: "g15-es1pPw0" },
-        { title: "Fator da Atração", client: "Luz da Serra / Bruno Gimenes", tag: "VSL", formatLabel: "16:9", format: "landscape", thumbnail: "assets/work/thumbnails/9.png", previewType: "youtube", youtubeId: "kJ1WUbt08gA" },
-      ]
-    },
-
-    {
-      id: "ai-ugc",
-      label: "AI UGC",
-      note: "Paid social",
-      projects: [
-        { title: "AI UGC #1", client: "AI creator ad", tag: "AI UGC", formatLabel: "9:16", format: "vertical", thumbnail: "https://i.ytimg.com/vi/MHBEMjtmBiE/oar2.jpg", previewType: "youtube", youtubeId: "MHBEMjtmBiE" },
-        { title: "AI UGC #2", client: "AI creator ad", tag: "AI UGC", formatLabel: "9:16", format: "vertical", thumbnail: "https://i.ytimg.com/vi/S5_8YOc9Vk0/oar2.jpg", previewType: "youtube", youtubeId: "S5_8YOc9Vk0" },
-      ]
-    },
-
-    {
-      id: "drama-ads",
-      label: "Drama Ads",
-      note: "Story-driven ads",
-      projects: [
-        // YouTube gives these a 16:9 thumbnail, so it is zoomed in to the vertical frame
-        { title: "Drama Ad", client: "Story-driven ad", tag: "Drama Ad", formatLabel: "9:16", format: "vertical", thumbnail: "https://i.ytimg.com/vi/pLh5uP4d8d0/hq720.jpg", thumbZoom: 1.34, previewType: "youtube", youtubeId: "pLh5uP4d8d0" },
-        { title: "Animated Drama Ad", client: "Story-driven ad", tag: "Drama Ad", formatLabel: "9:16", format: "vertical", thumbnail: "https://i.ytimg.com/vi/HjJd-Byl61A/hq720.jpg", thumbZoom: 1.34, previewType: "youtube", youtubeId: "HjJd-Byl61A" },
-      ]
-    },
-
-    {
-      id: "animations",
-      label: "Animations",
-      note: "AI animation creatives",
-      more: {
-        title: "More animation ads",
-        text: "The full library of animated creatives",
-        url: "https://drive.google.com/drive/u/0/folders/1WJsl_d5pKzaDX1jNX8w9hhg8nXhMfEuI",
-      },
-      projects: [
-        { title: "Animation Ad #1", client: "AI animation", tag: "Animation", formatLabel: "9:16", format: "vertical", thumbnail: "https://i.ytimg.com/vi/rkDJDk93MDw/oar2.jpg", previewType: "youtube", youtubeId: "rkDJDk93MDw" },
-        { title: "Animation Ad #2", client: "AI animation", tag: "Animation", formatLabel: "9:16", format: "vertical", thumbnail: "https://i.ytimg.com/vi/Q6Mo8Y_OxYI/oar2.jpg", previewType: "youtube", youtubeId: "Q6Mo8Y_OxYI" },
-      ]
-    },
-
+  // ─── VIDEOS (first one = big video at the top) ──────────────
+  videos: [
+    { title: "AI UGC Ad", client: "Zyren Beauty — skincare", tag: "AI UGC", format: "vertical", proof: "6 figures in ad spend", proofNote: "My biggest winner so far. AI UGC ad for Zyren Beauty.", thumbnail: "assets/work/thumbnails/zyren-doctor-hero.jpg", previewType: "youtube", youtubeId: "S5_8YOc9Vk0" },
+    { title: "Drama Ad", client: "Zyren Beauty — skincare", tag: "Drama Ad", format: "vertical", thumbnail: "assets/work/thumbnails/zyren-drama.jpg", previewType: "youtube", youtubeId: "UFBa2D3tQdw" },
+    { title: "Animated Drama Ad", client: "Zyren Beauty — skincare", tag: "Drama Ad", format: "vertical", thumbnail: "assets/work/thumbnails/zyren-animated-drama.jpg", previewType: "youtube", youtubeId: "EzVzvLTlRgo" },
+    { title: "UGC Ad", client: "Zyren Beauty — skincare", tag: "UGC", format: "vertical", thumbnail: "assets/work/thumbnails/zyren-ugc.jpg", previewType: "youtube", youtubeId: "8t8KdmyJ2KI" },
+    { title: "Animation Ad", client: "Sabel Life — supplements", tag: "Animation", format: "vertical", thumbnail: "assets/work/thumbnails/sabel-animation.jpg", previewType: "youtube", youtubeId: "c1jgcdxVJs4" },
   ],
 
-  // ─── SPENT PROOF ────────────────────────────────────────────
-  // Each row = one live ad creative. spend = amount invested in that ad,
-  // roas = return on ad spend (revenue ÷ spend). Totals are calculated.
-  spentProof: {
-    currency: "$",          // ← symbol shown before spend values ("" to hide)
-    screenshot: "assets/proof/spent-proof-full.jpg",     // the full print, shown as-is
-    // Where the columns sit in the screenshot: [left %, width %]
-    columns: { editor: [0, 10], spend: [56.95, 26.5], roas: [83.5, 16.5] },
-    // Phone version: only Editor · Ad spend · ROAS, so it fits without scrolling
-    mobile: {
-      screenshot: "assets/proof/spent-proof-mobile.jpg",
-      columns: { editor: [0, 26.5], spend: [26.9, 26.0], roas: [53.4, 46.6] },
+  // Not shown on the site. Move a line into `videos` to use it.
+  spareVideos: [
+    { title: "Drama Ad", client: "Story-driven ad", tag: "Drama Ad", format: "vertical", thumbnail: "https://i.ytimg.com/vi/pLh5uP4d8d0/hq720.jpg", thumbZoom: 1.34, previewType: "youtube", youtubeId: "pLh5uP4d8d0" },
+    { title: "Animated Drama Ad", client: "Story-driven ad", tag: "Drama Ad", format: "vertical", thumbnail: "https://i.ytimg.com/vi/HjJd-Byl61A/hq720.jpg", thumbZoom: 1.34, previewType: "youtube", youtubeId: "HjJd-Byl61A" },
+    { title: "AI UGC #1", client: "AI creator ad", tag: "AI UGC", format: "vertical", thumbnail: "https://i.ytimg.com/vi/MHBEMjtmBiE/oar2.jpg", previewType: "youtube", youtubeId: "MHBEMjtmBiE" },
+    { title: "Lead VSL — Veteran Testimonial", client: "AI Avatar / Testimonials", tag: "Lead VSL", format: "vertical", thumbnail: "https://i.ytimg.com/vi/RucrTf8JC9U/hq720.jpg", thumbZoom: 1.34, previewType: "youtube", youtubeId: "RucrTf8JC9U" },
+    { title: "Animation Ad #1", client: "AI animation", tag: "Animation", format: "vertical", thumbnail: "https://i.ytimg.com/vi/rkDJDk93MDw/oar2.jpg", previewType: "youtube", youtubeId: "rkDJDk93MDw" },
+    { title: "Animation Ad #2", client: "AI animation", tag: "Animation", format: "vertical", thumbnail: "https://i.ytimg.com/vi/Q6Mo8Y_OxYI/oar2.jpg", previewType: "youtube", youtubeId: "Q6Mo8Y_OxYI" },
+    { title: "Lead VSL — AI Avatar", client: "AI Avatar / Testimonials", tag: "Lead VSL", format: "portrait", thumbnail: "assets/work/thumbnails/8.png", previewType: "youtube", youtubeId: "9TOk0CJXojA" },
+    { title: "AI Avatar VSL", client: "AI Avatar / Testimonials", tag: "VSL", format: "portrait", thumbnail: "assets/work/thumbnails/1.png", previewType: "youtube", youtubeId: "PQQtCBS6FEM" },
+    { title: "Jejum 2.0", client: "MeuFluxo / Lucas Mallmann", tag: "VSL", format: "portrait", thumbnail: "assets/work/thumbnails/5.png", previewType: "youtube", youtubeId: "g15-es1pPw0" },
+    { title: "Fator da Atração", client: "Luz da Serra / Bruno Gimenes", tag: "VSL", format: "landscape", thumbnail: "assets/work/thumbnails/9.png", previewType: "youtube", youtubeId: "kJ1WUbt08gA" },
+    // Taken down by YouTube (MTJ_jPpoYxE / md13ny-MOHo), cover kept:
+    { title: "Bariatric Seed Trick VSL", client: "Weight loss / DTC", tag: "VSL", format: "vertical", thumbnail: "assets/work/thumbnails/vsl-1102-hook.jpg", previewType: "youtube", youtubeId: "" },
+  ],
+
+  // Quiet links under the videos
+  moreWork: [
+    { title: "Full-length VSLs", url: "https://drive.google.com/drive/u/0/folders/1zi2sdNGSMrVp-bRXNB59ATZntX6hjyXv" },
+    { title: "Animation ads", url: "https://drive.google.com/drive/u/0/folders/1WJsl_d5pKzaDX1jNX8w9hhg8nXhMfEuI" },
+  ],
+
+  // ─── AD RESULTS ─────────────────────────────────────────────
+  // One box split in two: client, result, one short line, screenshot (click enlarges).
+  // Exact client numbers, names and dates stay private, here and in the screenshots.
+  results: [
+    {
+      client: "Zyren Beauty",
+      figure: "6 figures",
+      text: "in ad spend on a single ad",
+      thumb: "assets/proof/zyren-winners.jpg",
+      screenshot: "assets/proof/zyren-winners.jpg",
+      screenshotAlt: "Zyren Beauty tracker with Eduardo's winning ads, exact ad spend hidden",
     },
-    rows: [
-      { creative: "DCT#127", client: "Zyren Beauty", launched: "09/10", status: "Live", spend: 34087.31, roas: 1.99 },
-      { creative: "DCT#196", client: "Zyren Beauty", launched: "09/10", status: "Live", spend: 858.50,   roas: 1.469 },
-      { creative: "DCT#131", client: "Zyren Beauty", launched: "11/10", status: "Live", spend: 13950.68, roas: 1.571 },
-      { creative: "DCT#136", client: "Zyren Beauty", launched: "11/10", status: "Live", spend: 76303.54, roas: 1.6022 },
-    ],
-  },
+    {
+      client: "Sabel Life",
+      figure: "Big winners",
+      text: "most on the team in one month",
+      thumb: "assets/proof/sabel-winners-thumb.jpg",
+      screenshot: "assets/proof/sabel-winners.jpg",
+      screenshotAlt: "Sabel Life list of winning ads with Eduardo's highlighted",
+    },
+  ],
 
   // ─── CLIENTS ────────────────────────────────────────────────
   clients: [
     { name: "Zyren Beauty",  niche: "Skincare — rising brand",          url: "https://zyrenofficial.com", image: "assets/clients/zyren.webp" },
     { name: "Sabel Life",    niche: "Gut health supplements",           url: "https://sabellife.com", image: "assets/clients/sabel.webp" },
+    { name: "COREX",         niche: "Mystery puzzle books",             url: "https://corexbooks.com", image: "", initials: "CX" },
     { name: "MeuFluxo",      niche: "Health-related courses",           url: "https://www.instagram.com/meufluxo/", image: "assets/clients/meufluxo.jpg" },
     { name: "Projeto P&S",   niche: "Diabetes, prostate, weight loss",  url: "", image: "", initials: "P&S" },
     { name: "Luz da Serra",  niche: "Spirituality & holistic",          url: "https://www.instagram.com/luzdaserraoficial/", image: "assets/clients/luzdaserra.jpg" },
-    { name: "Bruno Gimenes", niche: "Prosperity & life alignment",      url: "https://www.instagram.com/brunojgimenes/", image: "assets/clients/bruno.jpg" },
   ],
 
   // ─── CONTACT ────────────────────────────────────────────────
@@ -160,9 +106,10 @@ const SITE_DATA = {
     discord: "eduardozbraun",
     whatsapp: "5554984473403",            // country code + number, digits only
     whatsappDisplay: "+55 54 98447-3403",
+    whatsappMessage: "Hi Eduardo! I saw your portfolio and I'd like to talk about a video project.",   // pre-filled text
   },
 
-  // ─── SERVICES (pills in the hero) ───────────────────────────
+  // ─── SERVICES (pills) ───────────────────────────
   services: {
     video: ["VSLs", "Lead VSLs", "Ad Creatives", "Short-Form Ads", "Drama Ads"],
     ai:    ["AI UGC", "AI Avatars", "AI Lip Sync", "AI Voiceovers", "AI Animation"],
@@ -175,14 +122,6 @@ const SITE_DATA = {
 
 function getInitials(name) {
   return name.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
-}
-
-// Only the projects actually displayed (first MAX_PER_GROUP of each group)
-function getVisibleGroups() {
-  return SITE_DATA.projectGroups.map(g => ({ ...g, projects: g.projects.slice(0, MAX_PER_GROUP) }));
-}
-function getAllProjects() {
-  return getVisibleGroups().flatMap(g => g.projects);
 }
 
 function hasPreview(p) {
@@ -224,57 +163,25 @@ function renderServices() {
   group("AI Production", SITE_DATA.services.ai);
 }
 
-// ─── SELECTED WORK ───────────────────────────────────────────
+// ─── VIDEOS ──────────────────────────────────────────────────
 
 function renderWork() {
-  const container = document.getElementById("work-groups-container");
-  if (!container) return;
-  const all = getAllProjects();
+  const [lead, ...rest] = SITE_DATA.videos;
+  if (lead) document.getElementById("hero-video").appendChild(createProjectCard(lead, 0, "eager"));
 
-  getVisibleGroups().forEach(group => {
-    const groupEl = document.createElement("div");
-    groupEl.className = "work-group reveal";
-    groupEl.id = `group-${group.id}`;
-    groupEl.innerHTML = `
-      <div class="work-group-header">
-        <span class="work-group-label">${group.label}</span>
-        ${group.note ? `<span class="work-group-note">${group.note}</span>` : ""}
-      </div>`;
+  const grid = document.getElementById("work-grid");
+  rest.forEach((p, i) => grid.appendChild(createProjectCard(p, i + 1)));
 
-    const pair = document.createElement("div");
-    pair.className = "work-pair";
-    group.projects.forEach(p => pair.appendChild(createProjectCard(p, all.indexOf(p))));
-    groupEl.appendChild(pair);
-    if (group.more && group.more.url) groupEl.appendChild(createMoreTile(group.more));
-    container.appendChild(groupEl);
-  });
-}
-
-// "More work" tile — links to a Drive folder (or any URL) with extra samples
-function createMoreTile(more) {
-  const a = document.createElement("a");
-  a.className = "more-tile";
-  a.href = more.url;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  a.innerHTML = `
-    <span class="more-tile-icon" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-    </span>
-    <span class="more-tile-text">
-      <span class="more-tile-kicker">More work</span>
-      <span class="more-tile-title">${more.title}</span>
-      ${more.text ? `<span class="more-tile-sub">${more.text}</span>` : ""}
-    </span>
-    <span class="more-tile-cta">Open folder
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>`;
-  return a;
+  const more = document.getElementById("work-more");
+  const links = SITE_DATA.moreWork.filter(m => m.url);
+  more.hidden = !links.length;
+  more.innerHTML = "<span>Want to see more?</span>" + links.map(m =>
+    `<a class="text-link" href="${m.url}" target="_blank" rel="noopener noreferrer">${m.title} ${EXT_SVG}</a>`).join("");
 }
 
 const PLAY_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" fill="white" aria-hidden="true"><polygon points="8,5 20,12 8,19"/></svg>`;
 
-function createProjectCard(project, index) {
+function createProjectCard(project, index, loading = "lazy") {
   const ready = hasPreview(project);
   const card = document.createElement(ready ? "button" : "div");
   card.className = `project-card format-${project.format}` + (ready ? " is-clickable" : "");
@@ -296,20 +203,20 @@ function createProjectCard(project, index) {
     </div>`;
 
   const img = project.thumbnail
-    ? `<img src="${project.thumbnail}" alt="${project.title}" class="card-thumb-img" loading="lazy" style="--z:${project.thumbZoom || 1}"
+    ? `<img src="${project.thumbnail}" alt="${project.title}" class="card-thumb-img" loading="${loading}" style="--z:${project.thumbZoom || 1}"
          onerror="if(this.dataset.fb){this.style.display='none';this.nextElementSibling.style.display='flex';}else{this.dataset.fb=1;this.src=${project.youtubeId ? `'https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg'` : "''"};}" />`
     : "";
 
   card.innerHTML = `
     <div class="card-thumb">
       ${img}${placeholder}
-      ${project.formatLabel ? `<span class="card-format-badge">${project.formatLabel}</span>` : ""}
       ${ready ? `<div class="card-thumb-overlay"><span class="card-play">${PLAY_SVG}</span></div>` : ""}
       ${!ready && project.thumbnail ? `<span class="card-soon">Coming soon</span>` : ""}
     </div>
     <div class="card-body">
-      <h3 class="card-title">${project.title}</h3>
-      ${project.client ? `<p class="card-client">${project.client}</p>` : ""}
+      ${project.proof
+        ? `<h3 class="card-proof">${project.proof}</h3><p class="card-client">${project.proofNote || ""}</p>`
+        : `<h3 class="card-title">${project.title}</h3>${project.client ? `<p class="card-client">${project.client}</p>` : ""}`}
     </div>`;
   return card;
 }
@@ -344,30 +251,26 @@ function renderClients() {
   });
 }
 
-// ─── REVEAL ON SCROLL ────────────────────────────────────────
-
-function initReveal() {
-  const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("is-visible")); return; }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  els.forEach((e, i) => { e.style.transitionDelay = `${(i % 2) * 80}ms`; io.observe(e); });
-}
-
 // ─── RENDER: CONTACT ────────────────────────────────────────────
 
 function renderContact() {
   const emailText = document.getElementById("contact-email-text");
   const discordText = document.getElementById("contact-discord-text");
   
-  if (emailText) emailText.textContent = SITE_DATA.contact.email;
+  if (emailText) {
+    const [user, domain] = SITE_DATA.contact.email.split("@");
+    // <wbr> lets narrow screens break the address before the "@"
+    emailText.replaceChildren(user, document.createElement("wbr"), `@${domain}`);
+    emailText.href = `mailto:${SITE_DATA.contact.email}`;
+  }
   if (discordText) discordText.textContent = SITE_DATA.contact.discord;
 
   const waText = document.getElementById("contact-whatsapp-text");
   const waLink = document.getElementById("contact-whatsapp-link");
   if (waText) waText.textContent = SITE_DATA.contact.whatsappDisplay;
-  if (waLink) waLink.href = `https://wa.me/${SITE_DATA.contact.whatsapp}`;
+  const waUrl = `https://wa.me/${SITE_DATA.contact.whatsapp}?text=${encodeURIComponent(SITE_DATA.contact.whatsappMessage)}`;
+  if (waLink) waLink.href = waUrl;
+  ["hero-cta", "header-cta"].forEach(id => { document.getElementById(id).href = waUrl; });
 
   const setupCopy = (btnId, textToCopy) => {
     const btn = document.getElementById(btnId);
@@ -390,42 +293,36 @@ function renderContact() {
   setupCopy("contact-discord-copy", SITE_DATA.contact.discord);
 }
 
-// ─── RENDER: SPENT PROOF ────────────────────────────────────────
+// ─── RENDER: AD RESULTS ─────────────────────────────────────────
 
-function renderSpentProof() {
-  const container = document.getElementById("proof-cards");
-  const data = SITE_DATA.spentProof;
-  if (!container || !data || !data.rows || !data.rows.length) return;
+function renderResults() {
+  const list = document.getElementById("results-list");
+  SITE_DATA.results.forEach(r => {
+    const block = document.createElement("article");
+    block.className = "result";
+    block.innerHTML = `
+      <h3 class="result-client">${r.client}</h3>
+      <p class="result-figure">${r.figure}</p>
+      <p class="result-text">${r.text}</p>
+      <button type="button" class="result-shot" aria-label="Click to enlarge the ${r.client} screenshot">
+        <img src="${r.thumb}" alt="${r.screenshotAlt}" loading="lazy" />
+        <span>Click to enlarge</span>
+      </button>`;
+    block.querySelector("button").addEventListener("click", () =>
+      openProofImage({ imageSrc: r.screenshot, label: r.screenshotAlt }));
+    list.appendChild(block);
+  });
+}
 
-  const cur = data.currency || "";
-  const money = (v, dec = 0) => cur + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-  const totalSpend = data.rows.reduce((t, r) => t + r.spend, 0);
-  const blendedRoas = data.rows.reduce((t, r) => t + r.spend * r.roas, 0) / totalSpend;
-  const bestRoas = Math.max(...data.rows.map(r => r.roas));
-
-  const shotHtml = (src, cols, variant) => `
-    <div class="proof-shot-view proof-shot-view--${variant}">
-      <div class="proof-shot-labels" aria-hidden="true">
-        <span class="proof-shot-label proof-shot-label--editor" style="left:${cols.editor[0]}%;width:${cols.editor[1]}%">Editor</span>
-        <span class="proof-shot-label proof-shot-label--spend" style="left:${cols.spend[0]}%;width:${cols.spend[1]}%">Ad spend</span>
-        <span class="proof-shot-label proof-shot-label--roas" style="left:${cols.roas[0]}%;width:${cols.roas[1]}%">ROAS</span>
-      </div>
-      <div class="proof-shot-frame">
-        <img src="${src}" alt="Client ads tracker: ads edited by Eduardo, with ad spend and ROAS" loading="lazy" />
-        <span class="proof-shot-box proof-shot-box--spend" style="left:${cols.spend[0]}%;width:${cols.spend[1]}%"></span>
-        <span class="proof-shot-box proof-shot-box--roas" style="left:${cols.roas[0]}%;width:${cols.roas[1]}%"></span>
-      </div>
-    </div>`;
-
-  container.innerHTML = `
-    <figure class="proof-shot">
-      ${shotHtml(data.screenshot, data.columns, "desktop")}
-      ${data.mobile ? shotHtml(data.mobile.screenshot, data.mobile.columns, "mobile") : ""}
-      <figcaption class="proof-legend">A sample of my live ads, straight from a client's tracker. <b>Ad spend</b> = money invested in the ad · <b>ROAS</b> = revenue ÷ ad spend</figcaption>
-    </figure>`;
-
-  container.querySelectorAll(".proof-shot-frame").forEach(f =>
-    f.addEventListener("click", () => openProofImage({ imageSrc: data.screenshot, label: "Ads manager screenshot" })));
+// Move keyboard focus into a dialog when it opens and back when it closes
+let lastFocused = null;
+function focusDialog(closeBtnId) {
+  lastFocused = document.activeElement;
+  setTimeout(() => document.getElementById(closeBtnId)?.focus({ preventScroll: true }), 60);
+}
+function restoreFocus() {
+  lastFocused?.focus({ preventScroll: true });
+  lastFocused = null;
 }
 
 function openProofImage(proof) {
@@ -435,34 +332,23 @@ function openProofImage(proof) {
   img.src = proof.imageSrc;
   img.alt = proof.label;
   overlay.classList.add("is-open");
+  focusDialog("proof-modal-close");
   document.body.style.overflow = "hidden";
 }
 
 function initProofModal() {
   const overlay = document.getElementById("proof-modal-overlay");
-  const closeBtn = document.getElementById("proof-modal-close");
-
-  if (closeBtn) closeBtn.addEventListener("click", () => {
+  const close = () => {
     overlay.classList.remove("is-open");
     document.body.style.overflow = "";
-  });
-
-  if (overlay) overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) {
-      overlay.classList.remove("is-open");
-      document.body.style.overflow = "";
-    }
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay?.classList.contains("is-open")) {
-      overlay.classList.remove("is-open");
-      document.body.style.overflow = "";
-    }
+    restoreFocus();
+  };
+  document.getElementById("proof-modal-close").addEventListener("click", close);
+  overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && overlay.classList.contains("is-open")) close();
   });
 }
-
-
 
 // ─── YOUTUBE PLAYER (with automatic fallback) ────────────────────
 // Uses the official IFrame API so that if YouTube refuses to play inside the site
@@ -521,7 +407,7 @@ function renderYouTube(player, project, watchUrl) {
 let modalOpen = false;
 
 function openModal(projectIndex) {
-  const project = getAllProjects()[projectIndex];
+  const project = SITE_DATA.videos[projectIndex];
   if (!project) return;
 
   const overlay = document.getElementById("modal-overlay");
@@ -573,7 +459,8 @@ function openModal(projectIndex) {
     const video = document.createElement("video");
     video.src = project.localVideoSrc;
     video.controls = true;
-    video.preload = "metadata";
+    video.autoplay = true;
+    video.playsInline = true;
     if (project.thumbnail) video.poster = project.thumbnail;
     video.className = "modal-video";
     player.appendChild(video);
@@ -610,6 +497,7 @@ function openModal(projectIndex) {
   overlay.classList.add("is-open");
   document.body.style.overflow = "hidden";
   modalOpen = true;
+  focusDialog("modal-close");
 }
 
 function closeModal() {
@@ -621,6 +509,7 @@ function closeModal() {
   overlay.classList.remove("is-open");
   document.body.style.overflow = "";
   modalOpen = false;
+  restoreFocus();
 
   // Stop & unload all media
   setTimeout(() => {
@@ -659,6 +548,13 @@ function initStickyHeader() {
       header.classList.remove("scrolled");
     }
   }, { passive: true });
+}
+
+// The header button shows up once the hero button has scrolled away
+function initHeaderCta() {
+  const btn = document.getElementById("header-cta");
+  new IntersectionObserver(([e]) => btn.classList.toggle("is-shown", !e.isIntersecting))
+    .observe(document.getElementById("hero-cta"));
 }
 
 // ─── SMOOTH SCROLL ──────────────────────────────────────────────
@@ -706,15 +602,15 @@ document.addEventListener("DOMContentLoaded", () => {
   renderHero();
   renderServices();
   renderWork();
-  renderSpentProof();
+  renderResults();
   renderClients();
   renderContact();
   initModal();
   initProofModal();
   initStickyHeader();
+  initHeaderCta();
   initSmoothScroll();
   initMobileNav();
-  initReveal();
   const y = document.getElementById("footer-year");
   if (y) y.textContent = new Date().getFullYear();
 });
