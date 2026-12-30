@@ -757,3 +757,11 @@ footer { border-top: 1px solid var(--border); padding: 16px 0; }
 .modal-content--vertical #modal-title, .modal-content--portrait #modal-title { min-width: 0; }
 
 html, body { max-width: 100%; overflow-x: clip; }
+
+/* Phones: show the screenshot larger than the screen and swipe sideways */
+@media (max-width: 600px) {
+  .proof-modal-content { overflow: visible; }
+  .proof-modal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+  .proof-modal-img { width: auto; height: 260px; max-width: none; max-height: none; border-radius: 0; }
+  .proof-modal-close { top: -56px; right: 0; width: 44px; height: 44px; }
+}

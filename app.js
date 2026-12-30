@@ -332,6 +332,7 @@ function openProofImage(proof) {
   img.src = proof.imageSrc;
   img.alt = proof.label;
   overlay.classList.add("is-open");
+  document.getElementById("proof-modal-scroll").scrollLeft = 0;
   focusDialog("proof-modal-close");
   document.body.style.overflow = "hidden";
 }
