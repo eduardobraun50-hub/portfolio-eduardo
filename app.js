@@ -83,10 +83,10 @@ const SITE_DATA = {
     {
       client: "Sabel Life",
       figure: "Big winners",
-      text: "most on the team in one month",
-      thumb: "assets/proof/sabel-wins-preview.jpg",
-      screenshot: "assets/proof/sabel-wins.jpg",
-      screenshotAlt: "Sabel Life list of winning ads with Eduardo's highlighted",
+      text: "most of the team’s wins in one month",
+      thumb: "assets/proof/sabel-list-preview.jpg",
+      screenshot: "assets/proof/sabel-list.jpg",
+      screenshotAlt: "Full list of Sabel Life winning ads in one month, with Eduardo's highlighted",
     },
   ],
 
